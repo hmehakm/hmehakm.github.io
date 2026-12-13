@@ -530,6 +530,23 @@
     .scope-list { list-style: disc; padding-left: 20px; }
     .scope-list li { font-family: var(--ff-body); font-size: 0.92rem; font-weight: 300; color: var(--ink-light); line-height: 1.7; }
     ol.process-steps { list-style: none; }
+    .transcript { border: 1px solid var(--border); border-radius: 18px; background: white; }
+    .transcript__toggle { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 16px 22px; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lilac-600); border-radius: 18px; transition: background 0.2s, color 0.2s; }
+    .transcript__toggle::-webkit-details-marker { display: none; }
+    .transcript__toggle::after { content: '+'; margin-left: auto; font-size: 1.2rem; font-weight: 300; line-height: 1; }
+    .transcript[open] .transcript__toggle::after { content: '\2212'; }
+    .transcript__toggle:hover { background: var(--lilac-50); color: var(--ink); }
+    .transcript__toggle svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .transcript__body { padding: 8px 22px 24px; border-top: 1px solid var(--border); }
+    .transcript__note { font-size: 0.78rem; font-weight: 300; color: var(--ink-light); margin: 12px 0 8px; }
+    .transcript__item { display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+    .transcript__item:last-child { border-bottom: none; }
+    .transcript__time { align-self: start; font-family: var(--ff-body); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em; color: var(--lilac-600); background: var(--lilac-50); border: 1px solid var(--border); border-radius: 100px; padding: 5px 10px; cursor: pointer; font-variant-numeric: tabular-nums; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+    .transcript__time:hover { background: var(--lilac-600); border-color: var(--lilac-600); color: var(--white); }
+    .transcript__heading { font-family: var(--ff-display); font-size: 1.1rem; font-weight: 400; color: var(--ink); margin-bottom: 6px; }
+    .transcript__item p { font-size: 0.92rem; font-weight: 300; color: var(--ink-light); line-height: 1.8; }
+    @media (max-width: 720px) { .transcript__item { grid-template-columns: 1fr; gap: 8px; } .transcript__time { justify-self: start; } }
+
     .findings-grid--3 { grid-template-columns: repeat(3, 1fr); }
     @media (max-width: 900px) { .findings-grid--3 { grid-template-columns: 1fr; } }
     @media (max-width: 720px) { .aim-box { padding: 20px 22px; } }
@@ -619,8 +636,87 @@
               <source src="../videos/BLV Parents and Childcare _Hafiza Mehak.mp4" type="video/mp4" />
               Your browser does not support embedded video. <a href="../videos/blv-childcare-coordination.mp4">Download the project walkthrough (MP4)</a>.
             </video>
-            <figcaption id="video-caption"><strong>Narrated walkthrough, 3 minutes 27 seconds.</strong> Covers the research aim and questions, study scope, literature review, a comparison of existing childcare coordination apps, and the planned methodology. The full content of the video is also written out on this page.</figcaption>
+            <figcaption id="video-caption"><strong>Narrated walkthrough, 3 minutes 27 seconds.</strong> Covers the research aim and questions, study scope, literature review, a comparison of existing childcare coordination apps, and the planned methodology. A full transcript is available below the video.</figcaption>
           </figure>
+          <details class="transcript">
+            <summary class="transcript__toggle">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+              Read the transcript
+            </summary>
+            <div class="transcript__body">
+              <p class="transcript__note">Select a timestamp to play the video from that point.</p>
+                <div class="transcript__item">
+                  <button type="button" class="transcript__time" data-time="0" aria-label="Play video from 0:00, Introduction">0:00</button>
+                  <div>
+                    <h3 class="transcript__heading">Introduction</h3>
+                    <p>Hi, I'm Mehak, and I'm here to present my personal project, Accessible Childcare Coordination for Blind and Low Vision Parents. The motivation came when I did a babysitting gig and realized how much coordination and communication is involved. How are BLV parents going about this?</p>
+                  </div>
+                </div>
+                <div class="transcript__item">
+                  <button type="button" class="transcript__time" data-time="18" aria-label="Play video from 0:18, Research aim and questions">0:18</button>
+                  <div>
+                    <h3 class="transcript__heading">Research aim and questions</h3>
+                    <p>The research aim for this study is to understand how BLV parents approach the whole caregiving process, and what role technology currently plays, and can play in the future, to make this process smoother for them.</p>
+                  </div>
+                </div>
+                <div class="transcript__item">
+                  <button type="button" class="transcript__time" data-time="28" aria-label="Play video from 0:28, Study scope and participants">0:28</button>
+                  <div>
+                    <h3 class="transcript__heading">Study scope and participants</h3>
+                    <p>Our primary participants are blind and low vision parents who have at least one toddler between the ages of one and five, within the caregiving context.</p>
+                  </div>
+                </div>
+                <div class="transcript__item">
+                  <button type="button" class="transcript__time" data-time="30" aria-label="Play video from 0:30, Literature: BLV parenting and caregiving">0:30</button>
+                  <div>
+                    <h3 class="transcript__heading">Literature: BLV parenting and caregiving</h3>
+                    <p>The literature I gathered suggests that parents develop a strong relationship with their toddlers, and that the process is really amicable. However, the social stigma around caregiving shapes parents' experiences with caregiving services.</p>
+                  </div>
+                </div>
+                <div class="transcript__item">
+                  <button type="button" class="transcript__time" data-time="48" aria-label="Play video from 0:48, Literature: Technology in BLV parenting">0:48</button>
+                  <div>
+                    <h3 class="transcript__heading">Literature: Technology in BLV parenting</h3>
+                    <p>Technology plays a huge role too, because parents are able to use assistive technologies and other strategies to plan their tasks. These tools are not substitutes, but they can definitely help with caregiving duties.</p>
+                  </div>
+                </div>
+                <div class="transcript__item">
+                  <button type="button" class="transcript__time" data-time="62" aria-label="Play video from 1:02, Literature: Image accessibility">1:02</button>
+                  <div>
+                    <h3 class="transcript__heading">Literature: Image accessibility</h3>
+                    <p>Image sharing is a huge part of caregiving. It is therefore extremely important that parents receive the images and data that really matter to them, and that the context and information are customizable. AI is important because it can help generate contextual information, but it can also be overly generic and, at times, inaccurate.</p>
+                  </div>
+                </div>
+                <div class="transcript__item">
+                  <button type="button" class="transcript__time" data-time="90" aria-label="Play video from 1:30, Literature: Communication and human assistance">1:30</button>
+                  <div>
+                    <h3 class="transcript__heading">Literature: Communication and human assistance</h3>
+                    <p>Communication and human assistance are extremely important, and that goes both ways between parents and caregivers. They can use any medium that works for them: audio, text, calls, video, anything. Privacy is important for both the caregiver and the child, because so much visual and other private information is shared. Privacy becomes the center of this entire process.</p>
+                  </div>
+                </div>
+                <div class="transcript__item">
+                  <button type="button" class="transcript__time" data-time="127" aria-label="Play video from 2:07, Existing childcare coordination apps">2:07</button>
+                  <div>
+                    <h3 class="transcript__heading">Existing childcare coordination apps</h3>
+                    <p>After the literature review, I also did a market analysis and found many apps built for caregiving purposes, used in schools and in private settings, to track finances, images, and much more. However, they are not fully accessible to BLV parents, so these parents are unable to use them to their full extent.</p>
+                  </div>
+                </div>
+                <div class="transcript__item">
+                  <button type="button" class="transcript__time" data-time="154" aria-label="Play video from 2:34, Methodology and next steps">2:34</button>
+                  <div>
+                    <h3 class="transcript__heading">Methodology and next steps</h3>
+                    <p>My next steps are to conduct a qualitative, exploratory study in which I will recruit BLV parents and conduct semi structured interviews, with optional contextual inquiries into any technology they use for caregiving. Once I have the data, I will analyze it thematically and use it to inform design decisions for a caregiving app that helps BLV parents with their caregiving duties.</p>
+                  </div>
+                </div>
+                <div class="transcript__item">
+                  <button type="button" class="transcript__time" data-time="199" aria-label="Play video from 3:19, Closing">3:19</button>
+                  <div>
+                    <h3 class="transcript__heading">Closing</h3>
+                    <p>This is the end of my presentation. My study is to be continued, and I would welcome any suggestions. Thank you.</p>
+                  </div>
+                </div>
+            </div>
+          </details>
         </section>
 
         <div class="divider"></div>
@@ -999,7 +1095,19 @@
       { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
     );
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    const walkthrough = document.querySelector('.video-wrap video');
+    document.querySelectorAll('.transcript__time').forEach(btn => {
+      btn.addEventListener('click', () => {
+        walkthrough.currentTime = Number(btn.dataset.time);
+        walkthrough.play();
+        walkthrough.focus();
+      });
+    });
   </script>
+
+
+</body>
+</html>
 
 
 </body>
